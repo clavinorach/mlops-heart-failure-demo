@@ -29,7 +29,7 @@ Copy the generated `preprocessing/preprocess_dataset/` directory into `Membangun
 ```bash
 python modelling_tuning.py
 python modelling.py
-mlflow ui --backend-store-uri sqlite:///mlflow.db
+mlflow ui --backend-store-uri file:./mlruns
 ```
 
 ## Monitoring demo

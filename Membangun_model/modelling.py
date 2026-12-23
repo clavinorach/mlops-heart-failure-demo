@@ -71,7 +71,7 @@ def main():
 
     EXPERIMENT_NAME = os.getenv("MLFLOW_EXPERIMENT_NAME", "sklearn_final")
 
-    mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
+    mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "file:./mlruns"))
     mlflow.set_experiment(EXPERIMENT_NAME)
     mlflow.sklearn.autolog(log_models=False)
 
