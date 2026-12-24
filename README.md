@@ -8,21 +8,7 @@ Built for Dicoding's Machine Learning Engineering track by Clavino Ourizqi Rachm
 
 ## From data to evaluation
 
-```mermaid
-flowchart LR
-    A["Heart dataset (CSV)"] --> B["Encode, stratified split, scale"]
-    B --> C["Training partition"]
-    B --> D["Held-out test partition"]
-    C --> E["Optuna: MLP + validation F1"]
-    E --> F["Best hyperparameters (JSON)"]
-    C --> G["Final MLP pipeline"]
-    F --> G
-    G --> H["Held-out evaluation"]
-    D --> H
-    E --> I["MLflow runs"]
-    H --> I
-    H --> J["ROC, confusion matrix, model artifact"]
-```
+![Training and evaluation workflow including Optuna and MLflow](docs/training-pipeline.svg)
 
 | Stage | Implementation |
 | --- | --- |
@@ -37,15 +23,15 @@ The preprocessing, tuning and final-training code live in [Eksperimen_SML_Clavin
 
 The monitoring stack can run without downloading or training a model. It demonstrates HTTP observability against a mock inference endpoint.
 
-```mermaid
-flowchart LR
-    E["Python HTTP probe / exporter"] -->|"POST /predict"| F["FastAPI mock inference"]
-    P["Prometheus"] -->|"Scrape /metrics"| E
-    G["Grafana dashboard"] -->|"Query"| P
-    P -->|"Alert rules"| A["Alertmanager"]
-```
+![Mock inference endpoint, exporter, Prometheus, Grafana and alerts](docs/monitoring.svg)
 
 The [provisioned dashboard](Monitoring%20dan%20Logging/grafana/provisioning/dashboards/nrahfi_ml_dahsboard.json) defines 13 panels. Request rate, success/error rate, p95 latency, batch size and payload size come from actual HTTP probes. **Accuracy, precision, recall, F1 and confusion-matrix values are static example gauges**, not live model performance. Alert rules cover high error rate, slow requests and a configurable demonstration of low accuracy.
+
+### API smoke evidence
+
+![Response from running the actual FastAPI mock endpoint with synthetic inputs](docs/mock-inference-response.png)
+
+Captured from the repository’s FastAPI application via TestClient on 24 December 2026; both requests returned HTTP 200. This is a response visualization, not a live Grafana screenshot or prediction from the trained model.
 
 ## Run locally
 
